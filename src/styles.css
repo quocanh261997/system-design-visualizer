@@ -28,6 +28,46 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
+.sdv-landing {
+  font-family: "Helvetica Neue", Arial, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.landing-hero-artwork {
+  object-position: 40% center;
+}
+
+@media (min-width: 900px) {
+  .landing-hero-artwork {
+    object-position: center center;
+    transform: scale(0.86);
+    transform-origin: right center;
+  }
+}
+
+.sdv-logo-marquee {
+  display: flex;
+  width: 200%;
+  animation: sdv-logo-marquee 18s linear infinite;
+  will-change: transform;
+}
+
+.sdv-logo-marquee-slow {
+  animation-duration: 22s;
+}
+
+@keyframes sdv-logo-marquee {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /* React Flow overrides for dark theme */
 .react-flow__background {
   background-color: var(--color-canvas-bg) !important;

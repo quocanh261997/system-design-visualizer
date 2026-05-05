@@ -41,3 +41,5 @@ specs/
 docs/
 plans/
 AGENTS.md
+.agents/
+skills-lock.json
