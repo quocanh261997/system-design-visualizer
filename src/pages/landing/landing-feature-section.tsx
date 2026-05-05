@@ -1,91 +1,171 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import type { FeatureSectionData } from './landing-feature-data'
-import { DesignShowcase } from './landing-showcase-design'
-import { SchemaShowcase } from './landing-showcase-schema'
-import { EstimateShowcase, AnalyzeShowcase, ExportShowcase } from './landing-showcase-tool-panels'
+import architectureDiagram from '@/assets/landing-images/feature-architecture-diagram.png'
+import apiDesignEditor from '@/assets/landing-images/feature-api-design-editor.png'
+import estimationCalculator from '@/assets/landing-images/feature-estimation-calculator.png'
+import schemaEditor from '@/assets/landing-images/feature-schema-editor.png'
+import sequenceDiagrams from '@/assets/landing-images/feature-sequence-diagrams.png'
 
-const showcaseMap: Record<string, () => React.JSX.Element> = {
-  design: DesignShowcase,
-  schema: SchemaShowcase,
-  estimate: EstimateShowcase,
-  analyze: AnalyzeShowcase,
-  export: ExportShowcase,
-}
+const FEATURES = [
+  {
+    number: '01',
+    title: 'Architecture Diagram',
+    description: 'Map services, dependencies, queues, databases, and failure paths.',
+    cta: 'Explore the canvas',
+    image: architectureDiagram,
+  },
+  {
+    number: '02',
+    title: 'Schema Editor / Visualization',
+    description: 'Design tables, relationships, fields, indexes, and constraints visually.',
+    cta: 'Explore schema tools',
+    image: schemaEditor,
+  },
+  {
+    number: '03',
+    title: 'Estimation Calculator',
+    description: 'Estimate traffic, storage, bandwidth, compute, and bottlenecks.',
+    cta: 'Explore estimates',
+    image: estimationCalculator,
+  },
+  {
+    number: '04',
+    title: 'API Design Editor',
+    description: 'Design endpoints, payloads, errors, auth, and contracts in one place.',
+    cta: 'Explore API design',
+    image: apiDesignEditor,
+  },
+  {
+    number: '05',
+    title: 'Sequence Diagrams',
+    description: 'Show request flows, retries, async events, and service handoffs over time.',
+    cta: 'Explore sequences',
+    image: sequenceDiagrams,
+  },
+]
+
+const FEATURE_ROTATION_MS = 5600
 
 interface LandingFeatureSectionProps {
-  section: FeatureSectionData
-  index: number
   onStartApp: () => void
 }
 
-export function LandingFeatureSection({ section, index, onStartApp }: LandingFeatureSectionProps) {
-  const ShowcaseComponent = showcaseMap[section.showcaseKey]
-  const isReversed = index % 2 === 1
+export function LandingFeatureSection({ onStartApp }: LandingFeatureSectionProps) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeFeature = FEATURES[activeIndex]
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setActiveIndex((activeIndex + 1) % FEATURES.length)
+    }, FEATURE_ROTATION_MS)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [activeIndex])
 
   return (
-    <section className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-[1200px] px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          <div className="flex items-center gap-3 mb-6">
-            <span className="text-[13px] font-mono text-[#6366f1]">{section.number}</span>
-            <span className="text-[13px] text-[#555] font-medium">{section.label}</span>
-            <ArrowRight size={12} className="text-[#555]" />
+    <section id="features" className="relative min-h-[941px] overflow-hidden bg-[#020202] text-[#f3f0e8]">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_73%_45%,rgba(243,240,232,0.055),transparent_36%)]" />
+      <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(to_bottom,rgba(243,240,232,0.1)_1px,transparent_1px)] [background-size:100%_100%]" />
+      <FrameMarks />
+
+      <div className="relative z-10 grid min-h-[941px] grid-cols-1 gap-10 pl-[48px] pr-[32px] pt-[57px] lg:grid-cols-[438px_minmax(0,1fr)] lg:gap-[62px]">
+        <div className="flex self-start lg:h-[766px] flex-col">
+          <div className="font-mono text-[15px] font-medium uppercase leading-none tracking-[0.22em] text-[#ffb000]">
+            Features
           </div>
 
-          <h2 className="text-3xl md:text-[42px] font-bold tracking-[-0.03em] leading-[1.15] text-[#ededef] whitespace-pre-line">
-            {section.heading}
+          <h2 className="mt-[43px] text-[42px] font-normal leading-[1.14] tracking-[-0.06em] text-[#f3f0e8] md:text-[46px]">
+            Choose the view.
+            <br />
+            See the system clearly.
           </h2>
-          <p className="mt-4 text-[15px] md:text-[16px] text-[#7c7c82] max-w-xl leading-relaxed">
-            {section.description}
-          </p>
-        </motion.div>
 
-        <div
-          className={`mt-12 grid md:grid-cols-[1fr_1fr] gap-10 md:gap-14 items-center ${
-            isReversed ? 'md:[direction:rtl] md:[&>*]:[direction:ltr]' : ''
-          }`}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-          >
-            {ShowcaseComponent && <ShowcaseComponent />}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="space-y-1"
-          >
-            {section.subFeatures.map((sub) => (
+          <div className="mt-[31px]">
+            {FEATURES.map((feature, index) => (
               <button
-                key={sub.number}
-                onClick={onStartApp}
-                className="w-full text-left group px-4 py-3 rounded-xl hover:bg-white/[0.02] transition-colors"
+                key={feature.number}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className={`group w-full border-b border-[#f3f0e8]/10 text-left transition-colors duration-300 ${
+                  activeIndex === index
+                    ? 'rounded-[4px] border border-[#f3f0e8]/16 border-l-[#ffb000] bg-[#f3f0e8]/[0.018] py-[29px] pl-[28px] pr-7 shadow-[0_0_36px_rgba(243,240,232,0.045)]'
+                    : 'px-[17px] py-[22px]'
+                }`}
+                aria-pressed={activeIndex === index}
               >
-                <div className="flex items-center gap-3">
-                  <span className="text-[12px] font-mono text-[#444]">{sub.number}</span>
-                  <span className="text-[14px] font-medium text-[#a0a0a6] group-hover:text-[#ededef] transition-colors">
-                    {sub.label}
+                <div className="grid grid-cols-[52px_1fr] gap-4">
+                  <span
+                    className={`text-[28px] font-normal leading-none tracking-[-0.04em] ${
+                      activeIndex === index ? 'text-[#ffb000]' : 'text-[#9a9892]'
+                    }`}
+                  >
+                    {feature.number}
                   </span>
-                  <span className="ml-auto text-[11px] text-[#333] group-hover:text-[#555] transition-colors">+</span>
+                  <div>
+                    <div
+                      className={`text-[23px] font-normal leading-none tracking-[-0.035em] ${
+                        activeIndex === index ? 'text-[#f3f0e8]' : 'text-[#8f8d87] group-hover:text-[#d8d4cc]'
+                      }`}
+                    >
+                      {feature.title}
+                    </div>
+                    {activeIndex === index && (
+                      <p className="mt-[21px] max-w-[300px] text-[18px] font-normal leading-[1.45] tracking-[-0.035em] text-[#aaa59b]">
+                        {feature.description}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <p className="mt-1.5 pl-9 text-[12px] text-[#555] leading-relaxed">{sub.detail}</p>
               </button>
             ))}
-          </motion.div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onStartApp}
+            className="group mt-auto inline-flex w-fit items-center gap-4 border-b border-[#f3f0e8] pb-1 text-[20px] font-normal leading-none tracking-[-0.035em] text-[#f3f0e8] transition-colors hover:border-[#ffb000] hover:text-[#ffb000]"
+          >
+            {activeFeature.cta}
+            <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+          </button>
+        </div>
+
+        <div className="relative flex min-h-[784px] items-start pt-[27px]">
+          <div className="relative w-full overflow-hidden rounded-[7px] border border-[#f3f0e8]/20 bg-[#141414] shadow-[0_0_48px_rgba(0,0,0,0.45)]">
+            {FEATURES.map((feature, index) => (
+              <img
+                key={feature.number}
+                src={feature.image}
+                alt=""
+                className={`block w-full transition-opacity duration-500 ${
+                  activeIndex === index ? 'opacity-100' : 'pointer-events-none absolute inset-0 opacity-0'
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
+  )
+}
+
+function FrameMarks() {
+  return (
+    <>
+      <div className="absolute left-[33.4%] top-0 h-full w-px bg-[#f3f0e8]/10" />
+      <div className="absolute left-0 top-[97px] h-px w-full bg-[#f3f0e8]/10" />
+      <div className="absolute bottom-[38px] left-0 h-px w-full bg-[#f3f0e8]/10" />
+      {[
+        ['left-4', 'top-5'],
+        ['right-4', 'top-5'],
+        ['left-4', 'bottom-5'],
+        ['right-4', 'bottom-5'],
+      ].map(([x, y]) => (
+        <div key={`${x}-${y}`} className={`absolute ${x} ${y} h-4 w-4`}>
+          <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[#f3f0e8]/40" />
+          <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[#f3f0e8]/40" />
+        </div>
+      ))}
+    </>
   )
 }

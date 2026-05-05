@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react'
 import { LandingNav } from './landing-nav'
 import { LandingHeroSection } from './landing-hero-section'
 import { LandingValuePropsSection } from './landing-value-props-section'
+import { LandingFeatureSection } from './landing-feature-section'
 
 interface LandingPageProps {
   onStartApp: () => void
@@ -28,6 +29,7 @@ export function LandingPage({ onStartApp }: LandingPageProps) {
       <LandingNav onStartApp={onStartApp} />
       <LandingHeroSection onStartApp={onStartApp} />
       <LandingValuePropsSection />
+      <LandingFeatureSection onStartApp={onStartApp} />
     </div>
   )
 }
