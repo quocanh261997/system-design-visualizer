@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { LandingCtaDiagramWrapper } from './landing-cta-diagram'
 
 interface LandingCtaSectionProps {
@@ -21,14 +22,24 @@ export function LandingCtaSection({ onStartApp }: LandingCtaSectionProps) {
         <div className="absolute bottom-10 left-1/2 z-0 h-[120px] w-[80%] -translate-x-1/2 translate-y-1/2 rounded-full bg-[#ffb000]/15 blur-[80px] pointer-events-none md:bottom-[80px]" />
       </div>
 
-      <div className="relative z-10 -mt-6 flex flex-col items-center px-6 text-center md:-mt-8">
-        <h2 className="text-[42px] font-normal leading-[1.1] tracking-[-0.04em] text-[#f3f0e8] md:text-[56px] md:leading-[1.05]">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-50px' }}
+        variants={{
+          hidden: { opacity: 0 },
+          visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+        }}
+        className="relative z-10 -mt-6 flex flex-col items-center px-6 text-center md:-mt-8"
+      >
+        <motion.h2 variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }} className="text-[42px] font-normal leading-[1.1] tracking-[-0.04em] text-[#f3f0e8] md:text-[56px] md:leading-[1.05]">
           Make architecture visible.
-        </h2>
-        <p className="mt-5 text-[18px] leading-relaxed tracking-[-0.02em] text-[#aaa59b] md:text-[20px]">
+        </motion.h2>
+        <motion.p variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }} className="mt-5 text-[18px] leading-relaxed tracking-[-0.02em] text-[#aaa59b] md:text-[20px]">
           Start with one system. Leave with a map.
-        </p>
-        <button
+        </motion.p>
+        <motion.button
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
           onClick={onStartApp}
           className="group mt-10 flex h-[56px] items-center justify-center gap-3 rounded-[6px] bg-[#ffb000] px-8 text-[17px] font-medium tracking-[-0.02em] text-[#050505] transition-colors hover:bg-[#ffc13d]"
         >
@@ -37,15 +48,15 @@ export function LandingCtaSection({ onStartApp }: LandingCtaSectionProps) {
             className="h-5 w-5 transition-transform group-hover:translate-x-1"
             strokeWidth={1.8}
           />
-        </button>
+        </motion.button>
 
-        <div className="mt-20 flex items-center gap-2.5">
+        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }} className="mt-20 flex items-center gap-2.5">
           <LogoMarkSmall />
           <span className="text-[14px] font-medium tracking-[-0.01em] text-[#aaa59b]">
             System Design Visualizer
           </span>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import {
   ArrowRight,
   Box,
@@ -100,37 +101,54 @@ export function LandingWorkflowSection({ onStartApp }: LandingWorkflowSectionPro
       <WorkflowFrame />
 
       <div className="relative z-10 mx-auto min-h-[941px] w-full max-w-[1320px] px-8 pt-[52px] xl:px-12 max-[900px]:px-7">
-        <div className="flex w-full items-start justify-between gap-10 max-[900px]:block">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+          }}
+          className="flex w-full items-start justify-between gap-10 max-[900px]:block"
+        >
           <div>
-            <div className="font-mono text-[14px] font-medium uppercase leading-none tracking-[0.22em] text-[#ffb000]">
+            <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }} className="font-mono text-[14px] font-medium uppercase leading-none tracking-[0.22em] text-[#ffb000]">
               Workflow
-            </div>
-            <h2 className="mt-[28px] text-[51px] font-normal leading-none tracking-[-0.055em] text-[#f3f0e8] max-[900px]:text-[42px]">
+            </motion.div>
+            <motion.h2 variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }} className="mt-[28px] text-[51px] font-normal leading-none tracking-[-0.055em] text-[#f3f0e8] max-[900px]:text-[42px]">
               Build the map your system needs.
-            </h2>
-            <p className="mt-[14px] max-w-[660px] text-[20px] font-normal leading-[1.34] tracking-[-0.035em] text-[#aaa59b] max-[900px]:text-[18px]">
+            </motion.h2>
+            <motion.p variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }} className="mt-[14px] max-w-[660px] text-[20px] font-normal leading-[1.34] tracking-[-0.035em] text-[#aaa59b] max-[900px]:text-[18px]">
               Start from a blank canvas or template. Add components, connect flows,
               <br className="max-[700px]:hidden" />
               tune constraints, and review the design.
-            </p>
+            </motion.p>
           </div>
 
-          <button
+          <motion.button
+            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
             type="button"
             onClick={onStartApp}
             className="group mt-[49px] inline-flex items-center gap-3 border-b border-[#f3f0e8] pb-1 text-[17px] leading-none tracking-[-0.03em] text-[#f3f0e8] transition-colors hover:border-[#ffb000] hover:text-[#ffb000] max-[900px]:mt-7"
           >
             See workflow
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" strokeWidth={1.45} />
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
 
         <div ref={gridRef} className="relative mt-[38px] w-full">
           {/* Top progress rail */}
           <div className="absolute left-[6px] right-[8px] top-[55px] h-px bg-[#ffb000]" />
           <ArrowRight className="absolute right-0 top-[44px] h-6 w-6 text-[#ffb000]" strokeWidth={1.55} />
 
-          <div
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-100px' }}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } }
+            }}
             className="grid w-full items-start"
             style={{
               gridTemplateColumns: WORKFLOW_STEPS.map((s) => s.column).join(' '),
@@ -138,7 +156,7 @@ export function LandingWorkflowSection({ onStartApp }: LandingWorkflowSectionPro
             }}
           >
             {WORKFLOW_STEPS.map((step) => (
-              <div key={step.number} className="min-w-0">
+              <motion.div key={step.number} variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } } }} className="min-w-0">
                 <div className="relative h-[70px]">
                   <span className="absolute left-0 top-0 font-mono text-[22px] font-medium leading-none tracking-[-0.02em] text-[#ffb000]">
                     {step.number}
@@ -152,9 +170,9 @@ export function LandingWorkflowSection({ onStartApp }: LandingWorkflowSectionPro
                 <WorkflowCard caption={step.caption} cardH={cardH} panelH={panelH} scale={scale}>
                   <WorkflowPanel type={step.panel} />
                 </WorkflowCard>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         <div className="mt-[43px] flex items-center justify-center gap-6">
@@ -407,9 +425,17 @@ function DatabaseNode({ x, y, label }: { x: number; y: number; label: string }) 
  *   PostgreSQL <-- Redis       (horizontal at y=350)
  */
 function PlacePanel() {
+  const pathVariants = {
+    hidden: { pathLength: 0, opacity: 0 },
+    visible: { pathLength: 1, opacity: 1, transition: { duration: 1.5, ease: 'easeInOut', delay: 0.5 } },
+  }
+
   return (
     <GridCanvas>
-      <svg
+      <motion.svg
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-50px' }}
         className="pointer-events-none absolute inset-0"
         width={CANVAS_VB.w}
         height={CANVAS_VB.h}
@@ -428,27 +454,27 @@ function PlacePanel() {
           strokeDasharray="4 4"
           markerEnd="url(#arrowGrey)"
         >
-          {/* Web App (bottom y=71) → API Gateway (top y=96) */}
-          <path d="M179 71 V94" />
-          {/* API Gateway (bottom y=156) → Order Service (top y=187) */}
-          <path d="M179 156 V185" />
-          {/* API Gateway (right x=245) → ghost (left x=268) */}
-          <path d="M245 126 H264" />
-          {/* API Gateway (left x=113) → PostgreSQL (top y=260, x=78) via L-shape */}
-          <path d="M113 126 H78 V258" />
-          {/* Order Service (right x=240) → Redis (top y=260, x=280) via L-shape */}
-          <path d="M240 212 H280 V258" />
-          {/* Redis (left x=235) → PostgreSQL (right x=123) horizontal at y=300 */}
-          <path d="M235 300 H125" />
+          {/* Web App → API Gateway */}
+          <motion.path variants={pathVariants} d="M179 61 V80" />
+          {/* API Gateway → Order Service */}
+          <motion.path variants={pathVariants} d="M179 150 V179" />
+          {/* API Gateway → ghost */}
+          <motion.path variants={pathVariants} d="M249 116 H266" />
+          {/* API Gateway → PostgreSQL */}
+          <motion.path variants={pathVariants} d="M109 116 H78 V264" />
+          {/* Order Service → Redis */}
+          <motion.path variants={pathVariants} d="M240 206 H280 V264" />
+          {/* Redis → PostgreSQL */}
+          <motion.path variants={pathVariants} d="M235 306 H125" />
         </g>
-      </svg>
+      </motion.svg>
 
-      <Node x={179} y={46} icon={Globe} label="Web App" />
-      <Node x={179} y={126} icon={Network} label="API Gateway" w={132} h={60} active handles cursor />
-      <Node x={296} y={126} icon={Box} ghost w={56} h={56} />
-      <Node x={179} y={212} icon={Box} label="Order Service" />
-      <DatabaseNode x={78} y={300} label="PostgreSQL" />
-      <DatabaseNode x={280} y={300} label="Redis" />
+      <Node x={179} y={36} icon={Globe} label="Web App" />
+      <Node x={179} y={116} icon={Network} label="API Gateway" w={132} h={60} active handles cursor />
+      <Node x={296} y={116} icon={Box} ghost w={56} h={56} />
+      <Node x={179} y={206} icon={Box} label="Order Service" />
+      <DatabaseNode x={78} y={306} label="PostgreSQL" />
+      <DatabaseNode x={280} y={306} label="Redis" />
 
       <PlaceToolbar />
     </GridCanvas>
@@ -515,9 +541,17 @@ function TalkIcon({ className, strokeWidth = 1.4 }: { className?: string; stroke
  *   Legend pinned to bottom 16px from canvas bottom
  */
 function ConnectPanel() {
+  const pathVariants = {
+    hidden: { pathLength: 0, opacity: 0 },
+    visible: { pathLength: 1, opacity: 1, transition: { duration: 1.5, ease: 'easeInOut', delay: 0.5 } },
+  }
+
   return (
     <GridCanvas>
-      <svg
+      <motion.svg
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-50px' }}
         className="pointer-events-none absolute inset-0"
         width={CANVAS_VB.w}
         height={CANVAS_VB.h}
@@ -535,33 +569,33 @@ function ConnectPanel() {
 
         {/* SYNC: solid amber */}
         <g fill="none" stroke="#ffb000" strokeWidth={1.6} markerEnd="url(#arrowAmber)">
-          {/* Web App (bottom y=71) → API Gateway (top y=98) */}
-          <path d="M108 71 V96" />
-          {/* API Gateway (right x=165) → Order Service (left x=193) */}
-          <path d="M165 126 H191" />
+          {/* Web App → API Gateway */}
+          <motion.path variants={pathVariants} d="M80 61 V82" />
+          {/* API Gateway → Order Service */}
+          <motion.path variants={pathVariants} d="M141 116 H157" />
         </g>
 
         {/* ASYNC: dashed amber */}
         <g fill="none" stroke="#ffb000" strokeWidth={1.4} strokeDasharray="4 4" markerEnd="url(#arrowAmber)">
-          {/* Order Service (bottom y=154) → Order Events (top y=216) — vertical */}
-          <path d="M300 154 V214" />
-          {/* Order Events (bottom y=252) → Redis (top y=286) — vertical */}
-          <path d="M300 252 V284" />
+          {/* Order Service → Order Events */}
+          <motion.path variants={pathVariants} d="M281 116 H296 V204" />
+          {/* Order Events → Redis */}
+          <motion.path variants={pathVariants} d="M281 242 V274" />
         </g>
 
         {/* STREAMING: dashed grey */}
         <g fill="none" stroke="#7a766f" strokeWidth={1.4} strokeDasharray="4 4" markerEnd="url(#arrowGrey2)">
-          {/* Order Service (bottom y=154, x=250) → PostgreSQL (top y=192, x=186) via elbow */}
-          <path d="M250 154 V176 H186 V192" />
+          {/* Order Service → PostgreSQL */}
+          <motion.path variants={pathVariants} d="M220 148 V180 H150 V212" />
         </g>
-      </svg>
+      </motion.svg>
 
-      <Node x={108} y={46} icon={Globe} label="Web App" />
-      <Node x={108} y={126} icon={Network} label="API Gateway" w={114} h={56} active handles />
-      <Node x={250} y={126} icon={Box} label="Order Service" w={114} h={56} active handles />
-      <DatabaseNode x={186} y={234} label="PostgreSQL" />
-      <Node x={300} y={234} icon={Server} label="Order Events" w={108} h={36} compact />
-      <DatabaseNode x={300} y={326} label="Redis" />
+      <Node x={80} y={36} icon={Globe} label="Web App" />
+      <Node x={80} y={116} icon={Network} label="API Gateway" w={114} h={56} active handles />
+      <Node x={220} y={116} icon={Box} label="Order Service" w={114} h={56} active handles />
+      <DatabaseNode x={150} y={254} label="PostgreSQL" />
+      <Node x={281} y={224} icon={Server} label="Order Events" w={108} h={36} compact />
+      <DatabaseNode x={281} y={316} label="Redis" />
 
       <ConnectToolRail />
       <ConnectLegend />
@@ -571,7 +605,7 @@ function ConnectPanel() {
 
 function ConnectToolRail() {
   return (
-    <div className="absolute left-3 top-[42%] flex w-9 -translate-y-1/2 flex-col overflow-hidden rounded-[6px] border border-[#f3f0e8]/16 bg-[#111]">
+    <div className="absolute left-3 top-[60%] flex w-9 -translate-y-1/2 flex-col overflow-hidden rounded-[6px] border border-[#f3f0e8]/16 bg-[#111]">
       {[
         { icon: Link2, active: true, dashed: false },
         { icon: Minus, active: false, dashed: true },

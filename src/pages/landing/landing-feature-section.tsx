@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
+import { motion } from 'framer-motion'
 import architectureDiagram from '@/assets/landing-images/feature-architecture-diagram.png'
 import apiDesignEditor from '@/assets/landing-images/feature-api-design-editor.png'
 import estimationCalculator from '@/assets/landing-images/feature-estimation-calculator.png'
@@ -68,8 +69,20 @@ export function LandingFeatureSection({ onStartApp }: LandingFeatureSectionProps
       <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(to_bottom,rgba(243,240,232,0.1)_1px,transparent_1px)] [background-size:100%_100%]" />
       <FrameMarks />
 
-      <div className="relative z-10 mx-auto grid min-h-[941px] w-full max-w-[1440px] grid-cols-1 gap-10 px-8 pt-[57px] xl:px-12 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-[52px]">
-        <div className="flex self-start lg:h-[766px] flex-col">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={{
+          hidden: { opacity: 0 },
+          visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+        }}
+        className="relative z-10 mx-auto grid min-h-[941px] w-full max-w-[1320px] grid-cols-1 gap-10 px-8 pt-[57px] xl:px-12 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-[52px]"
+      >
+        <motion.div
+          variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0, transition: { duration: 0.8 } } }}
+          className="flex self-start lg:h-[766px] flex-col"
+        >
           <div className="font-mono text-[15px] font-medium uppercase leading-none tracking-[0.22em] text-[#ffb000]">
             Features
           </div>
@@ -128,9 +141,12 @@ export function LandingFeatureSection({ onStartApp }: LandingFeatureSectionProps
             {activeFeature.cta}
             <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
           </button>
-        </div>
+        </motion.div>
 
-        <div className="relative flex min-h-[784px] items-start pt-[27px]">
+        <motion.div
+          variants={{ hidden: { opacity: 0, x: 20 }, visible: { opacity: 1, x: 0, transition: { duration: 0.8 } } }}
+          className="relative flex min-h-[784px] items-start pt-[27px]"
+        >
           <div className="relative w-full overflow-hidden rounded-[7px] border border-[#f3f0e8]/20 bg-[#141414] shadow-[0_0_48px_rgba(0,0,0,0.45)]">
             {FEATURES.map((feature, index) => (
               <img
@@ -143,8 +159,8 @@ export function LandingFeatureSection({ onStartApp }: LandingFeatureSectionProps
               />
             ))}
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

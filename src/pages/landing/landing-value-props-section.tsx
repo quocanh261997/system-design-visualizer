@@ -12,6 +12,7 @@ import {
   siVercel,
   type SimpleIcon,
 } from 'simple-icons'
+import { motion } from 'framer-motion'
 
 const LOGO_ROWS: Array<Array<{ name: string; icon?: SimpleIcon; customPath?: string; viewBox?: string }>> = [
   [
@@ -52,8 +53,20 @@ export function LandingValuePropsSection() {
 
       <FrameLines />
 
-      <div className="relative z-10 mx-auto flex min-h-[941px] max-w-[1320px] flex-col items-center px-8 pt-[136px] xl:px-12">
-        <div className="relative mb-5 px-9 py-3 text-center">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={{
+          hidden: { opacity: 0 },
+          visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+        }}
+        className="relative z-10 mx-auto flex min-h-[941px] max-w-[1320px] flex-col items-center px-8 pt-[136px] xl:px-12"
+      >
+        <motion.div
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
+          className="relative mb-5 px-9 py-3 text-center"
+        >
           <Corner className="left-0 top-0 rotate-180" />
           <Corner className="right-0 top-0 -rotate-90" />
           <Corner className="bottom-0 left-0 rotate-90" />
@@ -61,34 +74,49 @@ export function LandingValuePropsSection() {
           <div className="font-mono text-[16px] font-normal uppercase leading-none tracking-[0.34em] text-[#ffb000]">
             Trusted in technical reviews
           </div>
-        </div>
+        </motion.div>
 
-        <h2 className="max-w-[850px] text-center text-[64px] font-normal leading-[1.08] tracking-[-0.035em] text-[#f3f0e8]">
+        <motion.h2
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
+          className="max-w-[850px] text-center text-[64px] font-normal leading-[1.08] tracking-[-0.035em] text-[#f3f0e8]"
+        >
           Built for teams
           <br />
           explaining complex systems.
-        </h2>
+        </motion.h2>
 
-        <p className="mt-6 text-center text-[25px] font-normal leading-none tracking-[-0.03em] text-[#b8b2a8]">
+        <motion.p
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
+          className="mt-6 text-center text-[25px] font-normal leading-none tracking-[-0.03em] text-[#b8b2a8]"
+        >
           Architecture reviews, design docs, API maps, schema reviews, incident walkthroughs.
-        </p>
+        </motion.p>
 
-        <div className="-mx-10 mt-[63px] w-[calc(100%+80px)] border-y border-[#f3f0e8]/10 bg-[#f3f0e8]/[0.025] shadow-[0_0_42px_rgba(243,240,232,0.06)] backdrop-blur-sm">
+        <motion.div
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
+          className="-mx-10 mt-[63px] w-[calc(100%+80px)] border-y border-[#f3f0e8]/10 bg-[#f3f0e8]/[0.025] shadow-[0_0_42px_rgba(243,240,232,0.06)] backdrop-blur-sm"
+        >
           {LOGO_ROWS.map((row, rowIndex) => (
             <LogoMarqueeRow key={rowIndex} row={row} rowIndex={rowIndex} />
           ))}
-        </div>
+        </motion.div>
 
-        <div className="mt-[69px] flex items-center justify-center gap-[60px] text-[23px] font-normal tracking-[-0.03em] text-[#f3f0e8]">
+        <motion.div
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
+          className="mt-[69px] flex items-center justify-center gap-[60px] text-[23px] font-normal tracking-[-0.03em] text-[#f3f0e8]"
+        >
           {USE_CASES.map((useCase, index) => (
             <div key={useCase} className="flex items-center gap-[60px]">
               <span>{useCase}</span>
               {index < USE_CASES.length - 1 && <span className="h-[30px] w-px bg-[#ffb000]" />}
             </div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="mt-[48px] flex w-full items-center justify-center gap-6">
+        <motion.div
+          variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
+          className="mt-[48px] flex w-full items-center justify-center gap-6"
+        >
           <div className="h-px w-[330px] bg-gradient-to-r from-transparent to-[#f3f0e8]/16" />
           <div className="relative grid h-[60px] w-[60px] place-items-center">
             <Corner className="left-0 top-0 rotate-180 text-[#f3f0e8]/50" />
@@ -98,8 +126,8 @@ export function LandingValuePropsSection() {
             <CubeMark />
           </div>
           <div className="h-px w-[330px] bg-gradient-to-l from-transparent to-[#f3f0e8]/16" />
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

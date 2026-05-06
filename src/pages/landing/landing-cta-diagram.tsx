@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import {
   Smartphone,
   Server,
@@ -19,7 +20,8 @@ import {
 // Represents a single architecture node
 function Node({ x, y, icon: Icon, title, subtitle = '', width = 130, height = 72 }: any) {
   return (
-    <div
+    <motion.div
+      variants={{ hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1, transition: { duration: 0.5 } } }}
       className="absolute flex flex-col items-center justify-center rounded-[8px] border border-[#f3f0e8]/15 bg-[#0a0a0a]/90 shadow-xl"
       style={{
         left: x - width / 2,
@@ -37,7 +39,7 @@ function Node({ x, y, icon: Icon, title, subtitle = '', width = 130, height = 72
           {subtitle}
         </span>
       )}
-    </div>
+    </motion.div>
   )
 }
 
@@ -92,6 +94,11 @@ function Diagram() {
     { d: "M 760 264 V 100 H 665" },
   ]
 
+  const pathVariants = {
+    hidden: { pathLength: 0, opacity: 0 },
+    visible: { pathLength: 1, opacity: 1, transition: { duration: 1.5, ease: 'easeInOut', delay: 0.5 } }
+  }
+
   return (
     <div className="relative w-[1200px] h-[640px]">
       {/* Background Grid */}
@@ -104,7 +111,13 @@ function Diagram() {
       />
 
       {/* SVG Edges */}
-      <svg className="absolute inset-0 z-10 h-full w-full pointer-events-none" viewBox="0 0 1200 640">
+      <motion.svg 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-50px' }}
+        className="absolute inset-0 z-10 h-full w-full pointer-events-none" 
+        viewBox="0 0 1200 640"
+      >
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb000" opacity="0.6" />
@@ -112,17 +125,19 @@ function Diagram() {
         </defs>
         
         {/* Core Services Box */}
-        <rect 
+        <motion.rect 
+          variants={{ hidden: { opacity: 0 }, visible: { opacity: 0.1, transition: { duration: 1, delay: 0.2 } } }}
           x="355" y="240" width="490" height="120" 
-          rx="12" fill="none" stroke="#f3f0e8" strokeWidth="1" strokeDasharray="6 6" opacity="0.1" 
+          rx="12" fill="none" stroke="#f3f0e8" strokeWidth="1" strokeDasharray="6 6" 
         />
         <text x="600" y="230" fill="#aaa59b" fontSize="11" fontFamily="monospace" textAnchor="middle" letterSpacing="0.1em" opacity="0.6">
           SERVICES
         </text>
 
         {edges.map((edge, i) => (
-          <path
+          <motion.path
             key={i}
+            variants={pathVariants}
             d={edge.d}
             fill="none"
             stroke="#ffb000"
@@ -133,14 +148,20 @@ function Diagram() {
             markerStart={edge.bidirectional ? "url(#arrow)" : undefined}
           />
         ))}
-      </svg>
+      </motion.svg>
 
       {/* HTML Nodes */}
-      <div className="absolute inset-0 z-20">
+      <motion.div 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-50px' }}
+        variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.05 } } }}
+        className="absolute inset-0 z-20"
+      >
         {nodes.map(node => (
           <Node key={node.id} {...node} />
         ))}
-      </div>
+      </motion.div>
     </div>
   )
 }

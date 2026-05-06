@@ -1,5 +1,5 @@
 import { ArrowRight, Calendar, Check, Star } from 'lucide-react'
-
+import { motion } from 'framer-motion'
 interface LandingPricingSectionProps {
   onStartApp: () => void
 }
@@ -10,13 +10,26 @@ export function LandingPricingSection({ onStartApp }: LandingPricingSectionProps
       <PricingFrame />
 
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-8 xl:px-12 max-[900px]:px-6">
-        <div className="grid items-stretch gap-[13px] max-[900px]:gap-5 md:grid-cols-[1.15fr_1fr_0.85fr]">
-          <AccessCard />
-          <EarlyAccessCard onStartApp={onStartApp} />
-          <div className="self-end">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+          }}
+          className="grid items-stretch gap-[13px] max-[900px]:gap-5 md:grid-cols-[1.15fr_1fr_0.85fr]"
+        >
+          <motion.div variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}>
+            <AccessCard />
+          </motion.div>
+          <motion.div variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}>
+            <EarlyAccessCard onStartApp={onStartApp} />
+          </motion.div>
+          <motion.div variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }} className="self-end">
             <TeamPlansCard />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   )
