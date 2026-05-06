@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { LandingCtaDiagramWrapper } from './landing-cta-diagram'
 
 interface LandingCtaSectionProps {
   onStartApp: () => void
@@ -7,39 +7,69 @@ interface LandingCtaSectionProps {
 
 export function LandingCtaSection({ onStartApp }: LandingCtaSectionProps) {
   return (
-    <section className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-[1200px] px-6 text-center">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#6366f1]/[0.06] blur-[120px] rounded-full pointer-events-none" />
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+    <section className="relative flex flex-col items-center justify-start overflow-hidden pb-16 pt-10 md:pb-24">
+      {/* Background Diagram */}
+      <div className="relative z-0 flex w-full justify-center opacity-80 md:opacity-100 pointer-events-none">
+        <LandingCtaDiagramWrapper />
+        
+        {/* Gradients to fade smoothly into the black background */}
+        <div className="absolute inset-x-0 bottom-0 h-40 md:h-64 bg-gradient-to-t from-[#020202] via-[#020202]/90 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-32 md:h-48 bg-gradient-to-b from-[#020202] via-[#020202]/50 to-transparent" />
+
+        {/* Stage Light Effect */}
+        <div className="absolute bottom-10 left-0 right-0 z-0 h-px bg-gradient-to-r from-transparent via-[#ffb000]/50 to-transparent md:bottom-[80px]" />
+        <div className="absolute bottom-10 left-1/2 z-0 h-[120px] w-[80%] -translate-x-1/2 translate-y-1/2 rounded-full bg-[#ffb000]/15 blur-[80px] pointer-events-none md:bottom-[80px]" />
+      </div>
+
+      <div className="relative z-10 -mt-6 flex flex-col items-center px-6 text-center md:-mt-8">
+        <h2 className="text-[42px] font-normal leading-[1.1] tracking-[-0.04em] text-[#f3f0e8] md:text-[56px] md:leading-[1.05]">
+          Make architecture visible.
+        </h2>
+        <p className="mt-5 text-[18px] leading-relaxed tracking-[-0.02em] text-[#aaa59b] md:text-[20px]">
+          Start with one system. Leave with a map.
+        </p>
+        <button
+          onClick={onStartApp}
+          className="group mt-10 flex h-[56px] items-center justify-center gap-3 rounded-[6px] bg-[#ffb000] px-8 text-[17px] font-medium tracking-[-0.02em] text-[#050505] transition-colors hover:bg-[#ffc13d]"
         >
-          <h2 className="relative text-3xl md:text-[42px] font-bold tracking-[-0.03em] leading-[1.15] text-[#ededef]">
-            Ace your next interview.
-            <br />
-            <span className="text-[#555]">Start designing now.</span>
-          </h2>
-          <div className="relative mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={onStartApp}
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6366f1] hover:bg-[#5558e6] text-white text-[14px] font-medium transition-colors"
-            >
-              Open builder
-              <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
-            </button>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/[0.08] text-[#a0a0a6] hover:text-[#ededef] hover:border-white/[0.14] text-[14px] font-medium transition-all"
-            >
-              View on GitHub
-            </a>
-          </div>
-        </motion.div>
+          Create a diagram
+          <ArrowRight
+            className="h-5 w-5 transition-transform group-hover:translate-x-1"
+            strokeWidth={1.8}
+          />
+        </button>
+
+        <div className="mt-20 flex items-center gap-2.5">
+          <LogoMarkSmall />
+          <span className="text-[14px] font-medium tracking-[-0.01em] text-[#aaa59b]">
+            System Design Visualizer
+          </span>
+        </div>
       </div>
     </section>
+  )
+}
+
+function LogoMarkSmall() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-[22px] w-[22px] shrink-0 text-[#ffb000]"
+      viewBox="0 0 36 36"
+      fill="none"
+    >
+      <path
+        d="M18 3.5 32 11.25v15.5L18 34.5 4 26.75v-15.5L18 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18 18.95v15.1M4.7 11.65 18 18.95l13.3-7.3"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
