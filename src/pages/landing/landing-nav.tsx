@@ -5,7 +5,7 @@ interface LandingNavProps {
 export function LandingNav({ onStartApp }: LandingNavProps) {
   return (
     <header className="absolute left-0 right-0 top-0 z-20">
-      <div className="flex h-[104px] items-start justify-between gap-4 px-6 pt-8 md:px-10 lg:px-12">
+      <div className="mx-auto flex h-[104px] w-full max-w-[1320px] items-start justify-between gap-4 px-6 pt-8 md:px-8 xl:px-12">
         <a href="/" className="flex min-w-0 items-center gap-3 text-[#f3f0e8]">
           <LogoMark />
           <span className="max-w-[170px] text-[18px] font-normal leading-[0.95] tracking-[-0.02em] md:max-w-none md:text-[21px] md:leading-none">

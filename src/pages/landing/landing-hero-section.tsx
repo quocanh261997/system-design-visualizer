@@ -13,12 +13,14 @@ export function LandingHeroSection({ onStartApp }: LandingHeroSectionProps) {
         alt=""
         aria-hidden="true"
         className="landing-hero-artwork absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: '42% 35%' }}
       />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_64%_45%,transparent_0%,transparent_42%,rgba(2,2,2,0.18)_70%,rgba(2,2,2,0.58)_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,2,2,0.08)_0%,rgba(2,2,2,0)_42%,rgba(2,2,2,0)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 h-[86px] bg-gradient-to-t from-[#020202] to-transparent" />
 
-      <div className="absolute left-[5.02vw] top-[56.1%] z-10 max-w-[720px] max-md:left-6 max-md:top-[38%]">
+      <div className="absolute inset-x-0 top-[56.1%] z-10 mx-auto w-full max-w-[1320px] px-8 xl:px-12 max-md:top-[38%] max-md:px-6">
+        <div className="max-w-[720px]">
         <h1
           className="whitespace-nowrap text-[34px] font-normal leading-[0.98] tracking-[-0.024em] text-[#f3f0e8] min-[420px]:text-[48px] md:text-[92px] lg:text-[100px]"
         >
@@ -45,6 +47,7 @@ export function LandingHeroSection({ onStartApp }: LandingHeroSectionProps) {
           >
             View examples
           </a>
+        </div>
         </div>
       </div>
     </section>

@@ -68,7 +68,7 @@ export function LandingFeatureSection({ onStartApp }: LandingFeatureSectionProps
       <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(to_bottom,rgba(243,240,232,0.1)_1px,transparent_1px)] [background-size:100%_100%]" />
       <FrameMarks />
 
-      <div className="relative z-10 grid min-h-[941px] grid-cols-1 gap-10 pl-[48px] pr-[32px] pt-[57px] lg:grid-cols-[438px_minmax(0,1fr)] lg:gap-[62px]">
+      <div className="relative z-10 mx-auto grid min-h-[941px] w-full max-w-[1440px] grid-cols-1 gap-10 px-8 pt-[57px] xl:px-12 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-[52px]">
         <div className="flex self-start lg:h-[766px] flex-col">
           <div className="font-mono text-[15px] font-medium uppercase leading-none tracking-[0.22em] text-[#ffb000]">
             Features
@@ -152,7 +152,7 @@ export function LandingFeatureSection({ onStartApp }: LandingFeatureSectionProps
 function FrameMarks() {
   return (
     <>
-      <div className="absolute left-[33.4%] top-0 h-full w-px bg-[#f3f0e8]/10" />
+      <div className="absolute right-[3%] top-0 h-full w-px bg-[#f3f0e8]/10" />
       <div className="absolute left-0 top-[97px] h-px w-full bg-[#f3f0e8]/10" />
       <div className="absolute bottom-[38px] left-0 h-px w-full bg-[#f3f0e8]/10" />
       {[

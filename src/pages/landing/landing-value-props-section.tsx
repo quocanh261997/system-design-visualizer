@@ -52,7 +52,7 @@ export function LandingValuePropsSection() {
 
       <FrameLines />
 
-      <div className="relative z-10 mx-auto flex min-h-[941px] max-w-[1420px] flex-col items-center px-10 pt-[136px]">
+      <div className="relative z-10 mx-auto flex min-h-[941px] max-w-[1320px] flex-col items-center px-8 pt-[136px] xl:px-12">
         <div className="relative mb-5 px-9 py-3 text-center">
           <Corner className="left-0 top-0 rotate-180" />
           <Corner className="right-0 top-0 -rotate-90" />
