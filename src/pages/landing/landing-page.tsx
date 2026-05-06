@@ -4,6 +4,7 @@ import { LandingHeroSection } from './landing-hero-section'
 import { LandingValuePropsSection } from './landing-value-props-section'
 import { LandingFeatureSection } from './landing-feature-section'
 import { LandingWorkflowSection } from './landing-workflow-section'
+import { LandingPricingSection } from './landing-pricing-section'
 
 interface LandingPageProps {
   onStartApp: () => void
@@ -32,6 +33,7 @@ export function LandingPage({ onStartApp }: LandingPageProps) {
       <LandingValuePropsSection />
       <LandingFeatureSection onStartApp={onStartApp} />
       <LandingWorkflowSection onStartApp={onStartApp} />
+      <LandingPricingSection onStartApp={onStartApp} />
     </div>
   )
 }
