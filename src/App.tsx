@@ -17,6 +17,8 @@ import { useNotesStore } from '@/store/use-notes-store'
 import { useEstimationStore } from '@/store/use-estimation-store'
 import { useSchemaStore } from '@/store/use-schema-store'
 import { loadProject } from '@/lib/persistence'
+import { LandingPage } from '@/pages/landing/landing-page'
+import { isAppSubdomain, getAppUrl } from '@/lib/subdomain'
 
 const LAST_PROJECT_KEY = 'sdb-last-project-id'
 const TEMPLATES_SHOWN_KEY = 'sdb-templates-shown'
@@ -29,6 +31,10 @@ function AppContent() {
   const [showTemplates, setShowTemplates] = useState(!hasLastProject && !hasSeenTemplates)
   const [showShortcuts, setShowShortcuts] = useState(false)
   useAutoSave(projectId)
+
+  const handleEnterApp = useCallback(() => {
+    window.location.href = getAppUrl()
+  }, [])
 
   const handleProjectIdChange = useCallback((id: string) => {
     setProjectId(id)
@@ -70,6 +76,10 @@ function AppContent() {
     onOpenTemplates: openTemplates,
     onToggleTimer: timer.toggle,
   })
+
+  if (!isAppSubdomain()) {
+    return <LandingPage onStartApp={handleEnterApp} />
+  }
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden">
