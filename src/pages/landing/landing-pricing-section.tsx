@@ -1,5 +1,6 @@
 import { ArrowRight, Calendar, Check, Star } from 'lucide-react'
 import { motion } from 'framer-motion'
+import logoUrl from '../../assets/system-design-visualizer-logo-imagegen-transparent.png'
 interface LandingPricingSectionProps {
   onStartApp: () => void
 }
@@ -53,7 +54,7 @@ function AccessCard() {
       </div>
 
       <div className="mt-10 flex items-center gap-4">
-        <LogoMark />
+        <img src={logoUrl} alt="System Design Visualizer Logo" className="h-10 w-10 shrink-0" />
         <span className="text-[16px] font-medium leading-[1.2] tracking-[-0.02em] text-[#f3f0e8]">
           System Design Visualizer
         </span>
@@ -160,26 +161,4 @@ function PricingFrame() {
   )
 }
 
-function LogoMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-10 w-10 shrink-0 text-[#ffb000]"
-      viewBox="0 0 36 36"
-      fill="none"
-    >
-      <path
-        d="M18 3.5 32 11.25v15.5L18 34.5 4 26.75v-15.5L18 3.5Z"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M18 18.95v15.1M4.7 11.65 18 18.95l13.3-7.3"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+

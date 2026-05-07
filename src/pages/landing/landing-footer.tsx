@@ -1,3 +1,5 @@
+import logoUrl from '../../assets/system-design-visualizer-logo-imagegen-transparent.png'
+
 export function LandingFooter() {
   return (
     <footer className="w-full border-t border-[#141414] bg-[#020202] pt-16 pb-12 sm:pt-24 sm:pb-16">
@@ -6,7 +8,7 @@ export function LandingFooter() {
           {/* Brand Column */}
           <div className="flex max-w-sm flex-col gap-6">
             <a href="/" className="flex items-center gap-3 text-[#f3f0e8] transition-opacity hover:opacity-80">
-              <LogoMark />
+              <img src={logoUrl} alt="System Design Visualizer Logo" className="h-7 w-7 shrink-0" />
               <span className="text-[18px] font-normal tracking-[-0.02em]">
                 System Design Visualizer
               </span>
@@ -84,26 +86,4 @@ export function LandingFooter() {
   )
 }
 
-function LogoMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-7 w-7 shrink-0 text-[#ffb000]"
-      viewBox="0 0 36 36"
-      fill="none"
-    >
-      <path
-        d="M18 3.5 32 11.25v15.5L18 34.5 4 26.75v-15.5L18 3.5Z"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M18 18.95v15.1M4.7 11.65 18 18.95l13.3-7.3"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+

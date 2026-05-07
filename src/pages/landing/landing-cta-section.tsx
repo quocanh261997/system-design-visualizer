@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { LandingCtaDiagramWrapper } from './landing-cta-diagram'
+import logoUrl from '../../assets/system-design-visualizer-logo-imagegen-transparent.png'
 
 interface LandingCtaSectionProps {
   onStartApp: () => void
@@ -51,7 +52,7 @@ export function LandingCtaSection({ onStartApp }: LandingCtaSectionProps) {
         </motion.button>
 
         <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8 } } }} className="mt-20 flex items-center gap-2.5">
-          <LogoMarkSmall />
+          <img src={logoUrl} alt="System Design Visualizer Logo" className="h-[22px] w-[22px] shrink-0" />
           <span className="text-[14px] font-medium tracking-[-0.01em] text-[#aaa59b]">
             System Design Visualizer
           </span>
@@ -61,26 +62,4 @@ export function LandingCtaSection({ onStartApp }: LandingCtaSectionProps) {
   )
 }
 
-function LogoMarkSmall() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-[22px] w-[22px] shrink-0 text-[#ffb000]"
-      viewBox="0 0 36 36"
-      fill="none"
-    >
-      <path
-        d="M18 3.5 32 11.25v15.5L18 34.5 4 26.75v-15.5L18 3.5Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M18 18.95v15.1M4.7 11.65 18 18.95l13.3-7.3"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+

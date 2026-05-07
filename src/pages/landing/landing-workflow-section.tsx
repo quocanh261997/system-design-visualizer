@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
 import {
   ArrowRight,
   Box,
@@ -27,6 +27,7 @@ import {
   Type,
   X,
 } from 'lucide-react'
+import logoUrl from '../../assets/system-design-visualizer-logo-imagegen-transparent.png'
 
 const WORKFLOW_STEPS = [
   { number: '01', label: 'Choose', caption: 'Pick from system primitives.', column: '255fr', panel: 'choose' },
@@ -178,7 +179,7 @@ export function LandingWorkflowSection({ onStartApp }: LandingWorkflowSectionPro
         <div className="mt-[43px] flex items-center justify-center gap-6">
           <div className="h-px flex-1 bg-[#f3f0e8]/13" />
           <div className="flex shrink-0 items-center gap-4 whitespace-nowrap text-[22px] font-normal tracking-[-0.035em] text-[#9f9b94]">
-            <CubeMark />
+            <img src={logoUrl} alt="System Design Visualizer Logo" className="h-9 w-9 shrink-0" />
             <span>System Design Visualizer</span>
           </div>
           <div className="h-px flex-1 bg-[#f3f0e8]/13" />
@@ -425,7 +426,7 @@ function DatabaseNode({ x, y, label }: { x: number; y: number; label: string }) 
  *   PostgreSQL <-- Redis       (horizontal at y=350)
  */
 function PlacePanel() {
-  const pathVariants = {
+  const pathVariants: Variants = {
     hidden: { pathLength: 0, opacity: 0 },
     visible: { pathLength: 1, opacity: 1, transition: { duration: 1.5, ease: 'easeInOut', delay: 0.5 } },
   }
@@ -541,7 +542,7 @@ function TalkIcon({ className, strokeWidth = 1.4 }: { className?: string; stroke
  *   Legend pinned to bottom 16px from canvas bottom
  */
 function ConnectPanel() {
-  const pathVariants = {
+  const pathVariants: Variants = {
     hidden: { pathLength: 0, opacity: 0 },
     visible: { pathLength: 1, opacity: 1, transition: { duration: 1.5, ease: 'easeInOut', delay: 0.5 } },
   }
@@ -814,12 +815,5 @@ function WorkflowFrame() {
   )
 }
 
-function CubeMark() {
-  return (
-    <svg aria-hidden="true" className="h-9 w-9 text-[#ffb000]" viewBox="0 0 36 36" fill="none">
-      <path d="M18 3.5 32 11.25v15.5L18 34.5 4 26.75v-15.5L18 3.5Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.35" />
-      <path d="M18 18.95v15.1M4.7 11.65 18 18.95l13.3-7.3" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.35" />
-    </svg>
-  )
-}
+
 

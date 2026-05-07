@@ -1,3 +1,5 @@
+import logoUrl from '../../assets/system-design-visualizer-logo-imagegen-transparent.png'
+
 interface LandingNavProps {
   onStartApp: () => void
 }
@@ -7,7 +9,7 @@ export function LandingNav({ onStartApp }: LandingNavProps) {
     <header className="absolute left-0 right-0 top-0 z-20">
       <div className="mx-auto flex h-[104px] w-full max-w-[1320px] items-start justify-between gap-4 px-6 pt-8 md:px-8 xl:px-12">
         <a href="/" className="flex min-w-0 items-center gap-3 text-[#f3f0e8]">
-          <LogoMark />
+          <img src={logoUrl} alt="System Design Visualizer Logo" className="h-8 w-8 shrink-0 md:h-9 md:w-9" />
           <span className="max-w-[170px] text-[18px] font-normal leading-[0.95] tracking-[-0.02em] md:max-w-none md:text-[21px] md:leading-none">
             System Design Visualizer
           </span>
@@ -50,26 +52,4 @@ export function LandingNav({ onStartApp }: LandingNavProps) {
   )
 }
 
-function LogoMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-8 w-8 shrink-0 text-[#ffb000] md:h-9 md:w-9"
-      viewBox="0 0 36 36"
-      fill="none"
-    >
-      <path
-        d="M18 3.5 32 11.25v15.5L18 34.5 4 26.75v-15.5L18 3.5Z"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M18 18.95v15.1M4.7 11.65 18 18.95l13.3-7.3"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+
